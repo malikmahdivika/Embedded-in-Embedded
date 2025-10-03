@@ -33,18 +33,12 @@ int main(void)
             return 0;
         }
     }
-    /*
-    if (!gpio_is_ready_dt(&led0) || !gpio_is_ready_dt(&led1) || 
-        !gpio_is_ready_dt(&led2) || !gpio_is_ready_dt(&led3)) {
-        return 0;
-    }*/
 
-    int ret0 = gpio_pin_configure_dt(&led0, GPIO_OUTPUT_ACTIVE);
-    int ret1 = gpio_pin_configure_dt(&led1, GPIO_OUTPUT_ACTIVE);
-    int ret2 = gpio_pin_configure_dt(&led2, GPIO_OUTPUT_ACTIVE);
-    int ret3 = gpio_pin_configure_dt(&led3, GPIO_OUTPUT_ACTIVE);
-    if (ret0 < 0 || ret1 < 0 || ret2 < 0 || ret3 < 0) {
-        return 0;
+    for (int i = 0; i < 4; i++) {
+        int ret = gpio_pin_configure_dt(&LEDs[i], GPIO_OUTPUT_ACTIVE);
+        if (ret < 0) {
+            return 0;
+        }
     }
 
     while (1) {
