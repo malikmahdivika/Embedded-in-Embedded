@@ -8,6 +8,7 @@
 
 /* 1000 msec = 1 sec */
 #define SLEEP_TIME_MS   1000
+#define SLEEP_TIME_MS_FAST  500     // 500 ms = 0.5s
 
 /* The devicetree node identifier for the "led0" alias. */
 #define LED0_NODE DT_ALIAS(led0)
@@ -47,7 +48,11 @@ int main(void)
         gpio_pin_toggle_dt(&led2);
         gpio_pin_toggle_dt(&led3);
 
-        k_msleep(SLEEP_TIME_MS);
+        k_msleep(SLEEP_TIME_MS_FAST);
+        // sleep cpu twice for 0.5s each, retoggling LED 3 to blink between this time.
+        gpio_pin_toggle_dt(&led3);
+
+        k_msleep(SLEEP_TIME_MS_FAST);
     }
 
     return 0;
