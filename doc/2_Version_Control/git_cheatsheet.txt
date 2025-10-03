@@ -1,0 +1,11 @@
+git commit - commits file changes to the working repository, has "m" parameter for a commit message.
+
+git branch - creates a branch for code to be written without affecting main, can be named.
+
+git pull - Combines fetch and merge to download remote changes and integrate them with your local repo.
+
+git merge - incorporates changes from a branch into the current one
+
+git rebase - takes all changes on current 
+
+git fetch - downloads changes from origin, and moves origin's pointer accordingly
