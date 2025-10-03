@@ -4,8 +4,16 @@ git branch - creates a branch for code to be written without affecting main, can
 
 git pull - Combines fetch and merge to download remote changes and integrate them with your local repo.
 
-git merge - incorporates changes from a branch into the current one
+git merge - incorporates changes from current branch into the named branch (typically main). Then moves master pointer to the new commit.
 
-git rebase - takes all changes on current 
+git rebase - takes all changes on current branch and "replays" them onto the main branch, leaving main pointer behind.
 
 git fetch - downloads changes from origin, and moves origin's pointer accordingly
+
+git add - Stages file changes for a commit.
+
+git status - gives status of any staged changes.
+
+git log - check where your commit is in the Git history "tree".
+
+git diff - Shows direct file differences between current and past commits.
