@@ -37,7 +37,7 @@ int main(void)
     }
 
     for (int i = 0; i < 4; i++) {
-        int ret = gpio_pin_configure_dt(&LEDs[i], GPIO_OUTPUT_ACTIVE);
+        int ret = gpio_pin_configure_dt(&LEDs[i], GPIO_OUTPUT_INACTIVE);
         if (ret < 0) {
             return 0;
         }
@@ -48,6 +48,8 @@ int main(void)
             gpio_pin_toggle_dt(&LEDs[i]);
             // take turns sleeping and enabling each LED
             k_msleep(SLEEP_TIME_MS_QUARTER);
+            // turn off current LED before looping
+            gpio_pin_toggle_dt(&LEDs[i]);
         }
 
         /*
